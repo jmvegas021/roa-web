@@ -218,6 +218,36 @@
       "place": "central-texas",
       "status": "queued",
       "source": "follow-up"
+    },
+    {
+      "id": "coffee-shops-and-morning-bakeries-in-salado-texas-fresh-breakfast-and-caf-angle-",
+      "title": "Coffee shops and morning bakeries in Salado, Texas (fresh breakfast-and-café angle, not yet covered as a dedicated guide",
+      "primaryKeyword": "Coffee shops and morning bakeries in Salado, Texas (fresh breakfast-and-café ang",
+      "secondaries": [],
+      "category": "guides",
+      "place": "salado",
+      "status": "queued",
+      "source": "follow-up"
+    },
+    {
+      "id": "food-trucks-and-casual-outdoor-bites-around-barrow-brewing-s-beer-garden-and-pac",
+      "title": "Food trucks and casual outdoor bites around Barrow Brewing's beer garden and Pace Park",
+      "primaryKeyword": "Food trucks and casual outdoor bites around Barrow Brewing's beer garden and Pac",
+      "secondaries": [],
+      "category": "guides",
+      "place": "central-texas",
+      "status": "queued",
+      "source": "follow-up"
+    },
+    {
+      "id": "holiday-and-seasonal-dining-specials-in-salado-during-christmas-stroll-season",
+      "title": "Holiday and seasonal dining specials in Salado during Christmas Stroll season",
+      "primaryKeyword": "Holiday and seasonal dining specials in Salado during Christmas Stroll season",
+      "secondaries": [],
+      "category": "guides",
+      "place": "salado",
+      "status": "queued",
+      "source": "follow-up"
     }
   ]
 }
