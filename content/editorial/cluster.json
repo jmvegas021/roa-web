@@ -278,6 +278,36 @@
       "place": "salado",
       "status": "queued",
       "source": "follow-up"
+    },
+    {
+      "id": "georgetown-square-living-versus-the-i-35-corridor-queued-cluster-topic-still-fre",
+      "title": "Georgetown square living versus the I-35 corridor (queued cluster topic, still fresh)",
+      "primaryKeyword": "Georgetown square living versus the I-35 corridor (queued cluster topic, still f",
+      "secondaries": [],
+      "category": "neighborhoods",
+      "place": "georgetown",
+      "status": "queued",
+      "source": "follow-up"
+    },
+    {
+      "id": "best-patios-and-outdoor-dining-in-salado-a-fresh-angle-on-salado-itself-not-yet-",
+      "title": "Best patios and outdoor dining in Salado — a fresh angle on Salado itself, not yet covered",
+      "primaryKeyword": "Best patios and outdoor dining in Salado — a fresh angle on Salado itself, not y",
+      "secondaries": [],
+      "category": "guides",
+      "place": "salado",
+      "status": "queued",
+      "source": "follow-up"
+    },
+    {
+      "id": "dining-in-temple-s-medical-corridor-lunch-dinner-guide-paired-with-existing-fort",
+      "title": "Dining in Temple's medical corridor — lunch/dinner guide paired with existing Fort Cavazos relocation posts",
+      "primaryKeyword": "Dining in Temple's medical corridor — lunch/dinner guide paired with existing Fo",
+      "secondaries": [],
+      "category": "relocation",
+      "place": "temple",
+      "status": "queued",
+      "source": "follow-up"
     }
   ]
 }
