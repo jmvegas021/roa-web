@@ -308,6 +308,26 @@
       "place": "temple",
       "status": "queued",
       "source": "follow-up"
+    },
+    {
+      "id": "temple-vs-belton-which-central-texas-suburb-fits-your-family",
+      "title": "Temple vs Belton: Which Central Texas Suburb Fits Your Family?",
+      "primaryKeyword": "Temple vs Belton: Which Central Texas Suburb Fits Your Family?",
+      "secondaries": [],
+      "category": "guides",
+      "place": "belton",
+      "status": "queued",
+      "source": "follow-up"
+    },
+    {
+      "id": "best-school-districts-for-relocating-and-military-families-in-bell-county",
+      "title": "Best School Districts for Relocating and Military Families in Bell County",
+      "primaryKeyword": "Best School Districts for Relocating and Military Families in Bell County",
+      "secondaries": [],
+      "category": "relocation",
+      "place": "central-texas",
+      "status": "queued",
+      "source": "follow-up"
     }
   ]
 }
