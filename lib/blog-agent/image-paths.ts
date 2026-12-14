@@ -1,8 +1,4 @@
-import {
-  ALLOWED_IMAGE_EXTENSIONS,
-  BLOG_IMAGE_PREFIX,
-  MAX_IMAGE_BYTES,
-} from "./constants";
+import { ALLOWED_IMAGE_EXTENSIONS, MAX_IMAGE_BYTES } from "./constants";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FILE_STEM_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -16,15 +12,7 @@ export function assertBlogSlug(slug: string): string {
 }
 
 export function publicBlogImagePath(slug: string, filename: string): string {
-  return `/images/blog/${assertBlogSlug(slug)}/${sanitizeImageFilename(filename)}`;
-}
-
-export function gitBlogImagePath(slug: string, filename: string): string {
-  return `${BLOG_IMAGE_PREFIX}${assertBlogSlug(slug)}/${sanitizeImageFilename(filename)}`;
-}
-
-export function gitBlogImageDir(slug: string): string {
-  return `${BLOG_IMAGE_PREFIX}${assertBlogSlug(slug)}`;
+  return `/blog-media/${assertBlogSlug(slug)}/${sanitizeImageFilename(filename)}`;
 }
 
 export function matchingImageFilename(
@@ -94,6 +82,7 @@ export function detectImageExtension(buffer: Buffer): (typeof ALLOWED_IMAGE_EXTE
 export function isSiteImagePath(path: string): boolean {
   return (
     /^\/images\/neighborhoods\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(path) ||
-    /^\/images\/blog\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(path)
+    /^\/images\/blog\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(path) ||
+    /^\/blog-media\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/.test(path)
   );
 }

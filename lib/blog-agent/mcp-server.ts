@@ -1,4 +1,4 @@
-import { callBlogTool } from "@/lib/blog-agent/mcp-handlers";
+import { callBlogTool, type BlogToolContext } from "@/lib/blog-agent/mcp-handlers";
 import { MCP_TOOLS } from "@/lib/blog-agent/mcp-tools";
 
 export const PUBLIC_MCP_METHODS = new Set([
@@ -52,7 +52,10 @@ interface JsonRpcRequest {
   };
 }
 
-export async function handleMcpRequest(body: JsonRpcRequest): Promise<{
+export async function handleMcpRequest(
+  body: JsonRpcRequest,
+  context: BlogToolContext = {}
+): Promise<{
   status: number;
   payload: unknown;
 }> {
@@ -87,19 +90,23 @@ export async function handleMcpRequest(body: JsonRpcRequest): Promise<{
         payload: { jsonrpc: "2.0", id: body.id, result: { tools: MCP_TOOLS } },
       };
     case "tools/call":
-      return callTool(body);
+      return callTool(body, context);
     default:
       return rpcError(body.id, -32601, `Unknown method: ${body.method}`);
   }
 }
 
-async function callTool(body: JsonRpcRequest): Promise<{
+async function callTool(
+  body: JsonRpcRequest,
+  context: BlogToolContext
+): Promise<{
   status: number;
   payload: unknown;
 }> {
   const result = await callBlogTool(
     body.params?.name,
-    body.params?.arguments ?? {}
+    body.params?.arguments ?? {},
+    context
   );
   return {
     status: 200,

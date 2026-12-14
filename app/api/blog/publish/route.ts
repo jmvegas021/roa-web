@@ -1,10 +1,9 @@
-import { getGithubToken } from "@/lib/blog-agent/commit-post";
 import { MAX_MARKDOWN_CHARS } from "@/lib/blog-agent/constants";
 import { publishArgsSchema } from "@/lib/blog-agent/mcp-server";
 import {
+  authenticatePublishRequest,
   corsHeaders,
-  getPublishSecret,
-  isAuthorizedPublishRequest,
+  isPublishConfigured,
   jsonResponse,
   unauthorizedResponse,
 } from "@/lib/blog-agent/publish-auth";
@@ -19,15 +18,16 @@ export function OPTIONS() {
 }
 
 export async function POST(request: Request) {
-  if (!getPublishSecret()) {
-    return jsonResponse({ error: "BLOG_PUBLISH_SECRET is not configured." }, 503);
+  if (!isPublishConfigured()) {
+    return jsonResponse(
+      { error: "BLOG_PUBLISH_KEYS (or BLOG_PUBLISH_SECRET) is not configured." },
+      503
+    );
   }
-  if (!isAuthorizedPublishRequest(request)) return unauthorizedResponse();
+  const keyName = authenticatePublishRequest(request);
+  if (!keyName) return unauthorizedResponse();
   if (isRateLimited(clientKey(request))) {
     return jsonResponse({ error: "Too many publish attempts. Try again shortly." }, 429);
-  }
-  if (!getGithubToken()) {
-    return jsonResponse({ error: "BLOG_GITHUB_TOKEN is not configured." }, 503);
   }
 
   let raw: unknown;
@@ -51,6 +51,7 @@ export async function POST(request: Request) {
       mode: parsed.data.mode ?? "create",
       followUps: parsed.data.followUps,
       topicId: parsed.data.topicId,
+      publishedBy: keyName,
     });
     if (!published.ok) {
       return jsonResponse({ error: "Validation failed.", errors: published.errors }, published.status);
@@ -62,7 +63,7 @@ export async function POST(request: Request) {
       title: published.result.title,
       sha: published.result.sha,
       files: published.result.files,
-      note: "Vercel may take 1–2 minutes to deploy.",
+      note: "Live now. /blog refreshes without a rebuild.",
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Publish failed.";

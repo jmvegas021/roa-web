@@ -1,8 +1,6 @@
 import type { PlaceHero } from "./types";
 
 export const CLUSTER_FILE_PATH = "content/editorial/cluster.json";
-export const BLOG_MARKDOWN_PREFIX = "content/blog/";
-export const BLOG_IMAGE_PREFIX = "public/images/blog/";
 export const MAX_IMAGE_BYTES = 1_200_000;
 export const ALLOWED_IMAGE_EXTENSIONS = ["webp", "jpg", "jpeg", "png"] as const;
 export const COOLDOWN_DAYS = 6;
@@ -15,9 +13,6 @@ export const MAX_FAQ_COUNT = 5;
 export const MIN_INTERNAL_LINKS = 2;
 export const MAX_INTERNAL_LINKS = 4;
 export const MAX_MARKDOWN_CHARS = 200_000;
-export const DEFAULT_GITHUB_OWNER = "jmvegas021";
-export const DEFAULT_GITHUB_REPO = "roa-web";
-export const DEFAULT_GITHUB_BRANCH = "main";
 export const SITE_ORIGIN = "https://www.kevinshoun.com";
 
 export const PLACE_HEROES: Record<string, PlaceHero> = {

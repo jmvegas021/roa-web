@@ -104,5 +104,5 @@ function resolvePostImage(src: string, slug: string): string {
   if (src.startsWith("http://") || src.startsWith("https://") || src.startsWith("/")) {
     return src;
   }
-  return `/images/blog/${slug}/${src.replace(/^\.\//, "")}`;
+  return `/blog-media/${slug}/${src.replace(/^\.\//, "")}`;
 }

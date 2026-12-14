@@ -163,7 +163,7 @@ export const MCP_TOOLS = [
   },
   {
     name: "list_post_images",
-    description: "Images already uploaded under /images/blog/{slug}/.",
+    description: "Images already uploaded for a post (served from /blog-media/{slug}/).",
     inputSchema: {
       type: "object",
       properties: { slug: { type: "string" } },
@@ -174,7 +174,7 @@ export const MCP_TOOLS = [
   {
     name: "upload_blog_image",
     description:
-      "Commit a webp/jpeg/png into public/images/blog/{slug}/ on GitHub. Prefer imageUrl (public https). For a local Cowork/Desktop file, call create_blog_image_upload and PUT the bytes — do not type base64. Optional setAsHero+alt. Max ~1.2MB.",
+      "Store a webp/jpeg/png for a post (served at /blog-media/{slug}/{file}). Prefer imageUrl (public https). For a local Cowork/Desktop file, call create_blog_image_upload and PUT the bytes — do not type base64. Optional setAsHero+alt. Max ~1.2MB.",
     inputSchema: {
       type: "object",
       properties: {
@@ -182,7 +182,7 @@ export const MCP_TOOLS = [
         imageUrl: {
           type: "string",
           description:
-            "Public https URL. The server downloads it and commits it. Use this for Library of Congress, Wikimedia, or any CDN.",
+            "Public https URL. The server downloads it and stores it. Use this for Library of Congress, Wikimedia, or any CDN.",
         },
         data: {
           type: "string",
@@ -199,7 +199,7 @@ export const MCP_TOOLS = [
   {
     name: "create_blog_image_upload",
     description:
-      "Start a local-file upload. Returns a putUrl. PUT the raw image bytes (curl -T file putUrl). Commits to public/images/blog/{slug}/. Use this instead of typing base64. Optional setAsHero+alt.",
+      "Start a local-file upload. Returns a putUrl. PUT the raw image bytes (curl -T file putUrl). Stores the image for the post. Use this instead of typing base64. Optional setAsHero+alt.",
     inputSchema: {
       type: "object",
       properties: {

@@ -10,8 +10,8 @@ Never block publish on a missing image tool.
 
 1. Generate one **hero** (landscape, ~16:9 or 3:2). Optional: one in-body still if the draft needs it.
 2. Photoreal. No illustration, no CGI glow, no watermark, no typography.
-3. Save under `public/images/blog/{slug}/`. Prefer WebP (`hero.webp`). PNG/JPEG is acceptable if the host cannot emit WebP — then set `heroImage` to the real filename.
-4. Commit those files with the Markdown (allowlist only). See [publish.md](publish.md).
+3. Upload with `upload_blog_image` or `create_blog_image_upload` (stored at `/blog-media/{slug}/`). Prefer WebP (`hero.webp`). PNG/JPEG is acceptable if the host cannot emit WebP — then set `heroImage` to the real filename.
+4. Publish the Markdown through the connector. See [publish.md](publish.md).
 5. Always set `heroImage` (OG, Twitter, and BlogPosting image). `heroAlt` is at least 8 characters and describes what is actually in the picture — not a keyword string.
 
 ### Prompt template
@@ -57,5 +57,5 @@ Replace or add images only if the requested edit needs it. Keep the existing her
 
 - Put the ROA logo in a generated hero.
 - Use people, children, military uniforms, or identifiable private homes.
-- Block the commit because conversion to WebP failed.
-- Write images outside `public/images/blog/{slug}/` (except referencing already-deployed `/images/neighborhoods/…`).
+- Block the publish because conversion to WebP failed.
+- Reference images outside `/blog-media/{slug}/` (except existing `/images/neighborhoods/…` photos).

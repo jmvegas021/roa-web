@@ -49,3 +49,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local blog store (posts, images, cluster.json written by the blog agent)
+/data/

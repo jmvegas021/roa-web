@@ -1,13 +1,10 @@
-import fs from "node:fs";
-import path from "node:path";
 import {
   appendFollowUps,
   loadClusterFile,
   markTopicPublished,
   serializeClusterFile,
 } from "../../lib/blog-agent/cluster-store";
-import { blogMarkdownPath } from "../../lib/blog-agent/commit-post";
-import { CLUSTER_FILE_PATH } from "../../lib/blog-agent/constants";
+import { writeCluster, writePost } from "../../lib/blog-store";
 import { hasRecentPublish, selectNextTopic } from "../../lib/blog-agent/select-topic";
 import { loadPostSummaries } from "../../lib/blog/load-posts";
 import { validatePost } from "../../lib/blog-agent/validate-post";
@@ -57,8 +54,6 @@ async function main() {
     markTopicPublished(cluster, topic.id, validated.slug),
     draft.followUps
   );
-  const markdownPath = path.join(process.cwd(), blogMarkdownPath(validated.slug));
-  const clusterPath = path.join(process.cwd(), CLUSTER_FILE_PATH);
 
   if (dryRun) {
     console.log(`DRY_RUN canonical would be /blog/${validated.slug}`);
@@ -67,11 +62,10 @@ async function main() {
     return;
   }
 
-  fs.mkdirSync(path.dirname(markdownPath), { recursive: true });
-  fs.writeFileSync(markdownPath, validated.markdown, "utf8");
-  fs.writeFileSync(clusterPath, serializeClusterFile(nextCluster), "utf8");
-  console.log(`Wrote ${markdownPath}`);
-  console.log(`Updated ${clusterPath}`);
+  const post = writePost(validated.slug, validated.markdown);
+  const cluster2 = writeCluster(serializeClusterFile(nextCluster));
+  console.log(`Wrote ${post.path} in the blog store`);
+  console.log(`Updated ${cluster2.path} in the blog store`);
 }
 
 main().catch((error) => {

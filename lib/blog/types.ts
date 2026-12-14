@@ -18,6 +18,7 @@ export interface BlogFrontmatter {
   heroImage: string;
   heroAlt: string;
   keywords: string[];
+  publishedBy?: string;
 }
 
 export interface BlogPost extends BlogFrontmatter {

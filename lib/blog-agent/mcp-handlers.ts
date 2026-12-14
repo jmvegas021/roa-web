@@ -1,4 +1,4 @@
-import { readGithubFile } from "./commit-post";
+import { readPost } from "@/lib/blog-store";
 import { listHeroAssets } from "./hero-catalog";
 import { assertBlogSlug } from "./image-paths";
 import {
@@ -21,12 +21,18 @@ import {
 import { publishValidatedMarkdown, suggestedTopicPayload } from "./publish-markdown";
 import { PRODUCTION_SITE_URL } from "@/lib/site/siteUrl";
 
+export interface BlogToolContext {
+  /** Name of the publish key that authorized the call. */
+  publishedBy?: string;
+}
+
 export async function callBlogTool(
   name: string | undefined,
-  args: Record<string, unknown>
+  args: Record<string, unknown>,
+  context: BlogToolContext = {}
 ): Promise<{ text: string; isError: boolean }> {
   try {
-    return { text: await dispatchTool(name, args), isError: false };
+    return { text: await dispatchTool(name, args, context), isError: false };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Request failed.";
     return { text: message, isError: true };
@@ -35,7 +41,8 @@ export async function callBlogTool(
 
 async function dispatchTool(
   name: string | undefined,
-  args: Record<string, unknown>
+  args: Record<string, unknown>,
+  context: BlogToolContext
 ): Promise<string> {
   if (name === "list_blog_posts") {
     return JSON.stringify(await suggestedTopicPayload(), null, 2);
@@ -60,7 +67,7 @@ async function dispatchTool(
     const parsed = slugArgsSchema.safeParse(args);
     if (!parsed.success) return fail(parsed.error.message);
     const slug = assertBlogSlug(parsed.data.slug);
-    const markdown = await readGithubFile(`content/blog/${slug}.md`);
+    const markdown = readPost(slug);
     if (!markdown) throw new Error(`No post found for ${slug}.`);
     return markdown;
   }
@@ -72,6 +79,7 @@ async function dispatchTool(
       mode: parsed.data.mode ?? "create",
       followUps: parsed.data.followUps,
       topicId: parsed.data.topicId,
+      publishedBy: context.publishedBy,
     });
     if (!published.ok) {
       throw new Error(
@@ -84,7 +92,7 @@ async function dispatchTool(
     const parsed = deletePostArgsSchema.safeParse(args);
     if (!parsed.success) return fail("Pass slug and confirm: true.");
     const result = await deleteBlogPost(parsed.data);
-    return JSON.stringify({ ...result, note: "Vercel may take 1–2 minutes." }, null, 2);
+    return JSON.stringify({ ...result, note: "Deleted. /blog refreshes immediately." }, null, 2);
   }
   if (name === "list_post_images") {
     const parsed = slugArgsSchema.safeParse(args);
@@ -101,7 +109,7 @@ async function dispatchTool(
         ...result,
         markdown: `![${parsed.data.alt ?? "Photograph"}](${result.path})`,
         note: result.heroUpdated
-          ? "Hero updated. Vercel may take 1–2 minutes."
+          ? "Hero updated. The post page refreshes immediately."
           : `Insert the markdown image tag in the body, or call set_post_hero with path ${result.path}.`,
       },
       null,
@@ -122,7 +130,7 @@ async function dispatchTool(
         ...ticket,
         method: "PUT",
         curl: `curl -T ./hero.webp '${ticket.putUrl}'`,
-        note: "PUT the raw local file bytes within 10 minutes. Do not type base64. Then wait for Vercel.",
+        note: "PUT the raw local file bytes within 10 minutes. Do not type base64. The image is live as soon as the PUT returns.",
       },
       null,
       2

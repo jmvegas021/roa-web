@@ -12,7 +12,7 @@ From title or URL:
   - **Several** → list `title` + `url` and ask which one.
   - **None** → say so. Do not create a new post unless they then ask to create.
 
-If the feed is down: `list_blog_posts` on the Kevin Shoun Blog connector, or list locally, and match the same way. Do not skip inventory. Do not use GitHub MCP.
+If the feed is down: `list_blog_posts` on the Kevin Shoun Blog connector, or list locally, and match the same way. Do not skip inventory.
 
 ## 2. Fetch source
 
@@ -38,15 +38,15 @@ If the file does not exist: stop. Tell the user. Do not create unless they switc
 
 Keep the existing `heroImage` unless the edit needs a new hero. Prefer a neighborhood fallback over blocking on an image tool. See [image-prompts.md](image-prompts.md).
 
-## 5. Commit
+## 5. Publish
 
-`publish_blog_post` with `mode: edit` and the full Markdown. See [publish.md](publish.md). Do not call GitHub MCP. Do not commit if the [seo.md](seo.md) Edit gates failed.
+`publish_blog_post` with `mode: edit` and the full Markdown. See [publish.md](publish.md). Do not publish if the [seo.md](seo.md) Edit gates failed.
 
 ## 6. Handoff
 
 ```
 Canonical: {site}/blog/{slug}
-(Vercel may take 1–2 minutes.)
+(Live within seconds. No rebuild.)
 
 What changed:
 - {bullet: section added / fact corrected / hero kept / updatedAt set}

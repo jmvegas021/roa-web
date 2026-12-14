@@ -2,7 +2,7 @@
 
 Traditional ranking and AI citation both matter. Voice stays luxury editorial — not realtor spam, not keyword stuffing.
 
-**Read this file before drafting. Do not publish, commit, or call a post live if any Create or Edit gate below fails.** Fix the draft, then proceed.
+**Read this file before drafting. Do not publish or call a post live if any Create or Edit gate below fails.** Fix the draft, then proceed.
 
 The site already maps frontmatter and Markdown onto metadata, JSON-LD, sitemap, and RSS. Do not change Next.js for fields listed here. Fill the post so those emitters have real content.
 
