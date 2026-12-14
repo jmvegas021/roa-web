@@ -62,8 +62,11 @@ export function validatePost(
   if (frontmatter.keywords.length < 4) {
     errors.push("keywords must include at least 4 secondary phrases.");
   }
-  if (!frontmatter.heroImage.startsWith("/images/")) {
-    errors.push("heroImage must be a site-root path under /images/.");
+  if (
+    !frontmatter.heroImage.startsWith("/images/") &&
+    !frontmatter.heroImage.startsWith("/blog-media/")
+  ) {
+    errors.push("heroImage must be a site-root path under /images/ or /blog-media/.");
   }
 
   if (/^#\s+/m.test(body)) {

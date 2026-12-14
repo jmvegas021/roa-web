@@ -3,8 +3,8 @@ name: publish-blog-post
 description: >-
   Creates or edits Kevin Shoun blog posts as Markdown on kevinshoun.com
   with required SEO (primary keyword, meta description, FAQ, BlogPosting and
-  FAQPage schema, internal links) via the site MCP/HTTP publish API so Vercel
-  deploys at /blog. Use when the user asks to write a blog post, publish a
+  FAQPage schema, internal links) via the site MCP/HTTP publish API. Posts go live
+  at /blog within seconds. Use when the user asks to write a blog post, publish a
   journal piece, optimize keywords or FAQ schema, update the post, edit the
   article at a URL, or change the blog titled something. Also use for "write
   a journal post", "publish to the blog", "SEO the Salado article", "add FAQ",
@@ -13,7 +13,7 @@ description: >-
 
 # Publish blog post
 
-Portable skill for Claude Desktop, Claude Agent, Claude Code, Cowork, and Cursor. Writes Kevin Shoun blog posts to `/blog`. The **Kevin Shoun Blog** connector (`list_blog_posts`, `publish_blog_post`) on kevinshoun.com is what goes live. Do not use GitHub MCP or the Anthropic GitHub connector. This skill contains no Vercel, Git, or Resend secrets.
+Portable skill for Claude Desktop, Claude Agent, Claude Code, Cowork, and Cursor. Writes Kevin Shoun blog posts to `/blog`. The **Kevin Shoun Blog** connector (`list_blog_posts`, `publish_blog_post`) on kevinshoun.com is what goes live. Posts, images, and the topic list are stored on the site's own server, so there is no Git step and no rebuild. This skill contains no keys or secrets.
 
 Read supporting files when needed (one level deep):
 
@@ -21,7 +21,7 @@ Read supporting files when needed (one level deep):
 - [frontmatter.md](frontmatter.md) — fields, YAML example, slug rules
 - [voice.md](voice.md) — brand voice (luxury editorial, not keyword stuffing)
 - [image-prompts.md](image-prompts.md) — hero photography
-- [publish.md](publish.md) — site MCP/HTTP commit to `main`, path allowlist
+- [publish.md](publish.md) — site MCP/HTTP publish, server-local storage, per-person keys
 - [edit.md](edit.md) — resolve title/URL, patch, bump `updatedAt`
 
 ## Constants
@@ -29,15 +29,15 @@ Read supporting files when needed (one level deep):
 | Key | Value |
 |-----|--------|
 | Publish | Kevin Shoun Blog MCP — create/edit/delete posts, upload and swap heroes |
-| MCP URL | `https://www.kevinshoun.com/api/blog/mcp?key=<BLOG_PUBLISH_SECRET>` |
+| MCP URL | `https://www.kevinshoun.com/api/blog/mcp?key=<your publish key>` |
 | Site | `https://www.kevinshoun.com` |
 | Feed | `{site}/blog/feed.json` |
 | Live index | `{site}/blog` |
 | Live post | `{site}/blog/{slug}` |
-| Markdown | `content/blog/{slug}.md` |
-| Images | `public/images/blog/{slug}/` |
+| Storage | Server-local blog store: posts, images, and the topic list. The server validates every slug and filename. |
+| Images | `{site}/blog-media/{slug}/{file}` |
 
-Allowlist (server writes these prefixes only): `content/blog/`, `content/editorial/cluster.json`, and `public/images/blog/`.
+Keys: each person has their own key (`BLOG_PUBLISH_KEYS` is `name:secret,name2:secret2` on the server). Use it as `Authorization: Bearer <key>` or as `?key=` in the connector URL. Posts record the key name as `publishedBy`, never the secret.
 
 ## Mode
 
@@ -49,16 +49,15 @@ If unclear, ask one question: create or edit?
 
 ## Hard rules
 
-- Read [seo.md](seo.md) before drafting. Do not publish, commit, or call a URL live if that checklist fails.
+- Read [seo.md](seo.md) before drafting. Do not publish or call a URL live if that checklist fails.
 - Do not invent market statistics, volume metrics, or client stories.
-- Do not touch any path outside the allowlist. Do not commit `.env` or unrelated WIP. Never `git add -A` / `git add .`.
+- Write only through the connector tools. Never ask for server files or `.env`.
 - Do not create a duplicate slug. If the slug or title already exists, offer edit instead.
 - Do not change `slug` or `publishedAt` unless the user explicitly confirms (slug change is a redirect risk — refuse until they confirm).
 - Do not skip inventory (`list_blog_posts` or `{site}/blog/feed.json`).
 - Do not skip FAQ, `keywords`, or internal links on create.
 - Do not call Cursor-only image tools as the only image path. Desktop/Agent will not have them. Never block publish on a missing image tool.
-- Do not use GitHub MCP or the Anthropic GitHub connector.
-- Do not enable or request Vercel login, a PAT, Admin GitHub, or `.env` access.
+- Do not request server logins, tokens, or `.env` access. The connector is the only write path.
 - Plain Markdown only (no MDX/JSX). Quote ISO dates in frontmatter (`"YYYY-MM-DD"`).
 - Voice stays luxury editorial. Never stuff title, slug, alt, or body with keywords.
 
@@ -73,7 +72,7 @@ Create:
 - [ ] Read seo.md → brief → draft
 - [ ] Images (heroImage always set)
 - [ ] SEO checklist pass (seo.md) — fail = do not publish
-- [ ] Commit to main (or draft-only)
+- [ ] Publish (or draft-only)
 - [ ] Handoff (canonical URL + 3 cluster topics)
 ```
 
@@ -118,13 +117,13 @@ Read [seo.md](seo.md), [voice.md](voice.md), and [frontmatter.md](frontmatter.md
 - Real citations only (city/county, Fort Cavazos official, Texas A&M Real Estate Center, Census, TREC). Name + year + URL. If a number cannot be cited, omit it.
 - Close with a restrained consult CTA to `/contact` — appointment, not a hard sell.
 
-Run the Create gates in [seo.md](seo.md). If any fail, revise. Do not commit yet.
+Run the Create gates in [seo.md](seo.md). If any fail, revise. Do not publish yet.
 
 ### 4. Images
 
 Read [image-prompts.md](image-prompts.md). If the photo has a public https URL, `upload_blog_image` with `imageUrl`. If it is a local file, `create_blog_image_upload` then PUT the bytes. Never type base64. Otherwise point `heroImage` at an existing neighborhood photo. **Always set `heroImage`**. `heroAlt` min 8 characters, descriptive of the photo, not stuffed. Publish without new binaries if needed.
 
-### 5. Commit to `main`
+### 5. Publish
 
 If [seo.md](seo.md) failed, stop. Read [publish.md](publish.md). Call `publish_blog_post` with the full Markdown. If that tool is missing, return the full Markdown and say it was not published.
 
@@ -132,7 +131,7 @@ If [seo.md](seo.md) failed, stop. Read [publish.md](publish.md). Call `publish_b
 
 ```
 Canonical: {site}/blog/{slug}
-(Vercel may take 1–2 minutes.)
+(Live within seconds. No rebuild.)
 
 Changed: content/blog/{slug}.md
 Images: {paths or “existing neighborhood fallback”}
@@ -164,6 +163,6 @@ Follow [edit.md](edit.md) and the Edit gates in [seo.md](seo.md): resolve from t
 |------|----------------|
 | Claude Desktop / Cowork / Agent | Kevin Shoun Blog connector `publish_blog_post` |
 | Cursor / Claude Code, repo open | Same connector; local git only as a last resort on allowlisted paths |
-| Skill only (no connector) | Draft Markdown in the reply. Do not claim it is live. Do not use GitHub MCP. |
+| Skill only (no connector) | Draft Markdown in the reply. Do not claim it is live. |
 
 Do not use Cursor `GenerateImage` as the only image method.

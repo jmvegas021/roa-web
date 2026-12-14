@@ -1,4 +1,5 @@
 import { loadPostSummaries } from "@/lib/blog/load-posts";
+import { listPostSlugs, writeCluster, writePost } from "@/lib/blog-store";
 import { PRODUCTION_SITE_URL } from "@/lib/site/siteUrl";
 import {
   appendFollowUps,
@@ -6,14 +7,10 @@ import {
   markTopicPublished,
   serializeClusterFile,
 } from "./cluster-store";
-import {
-  blogMarkdownPath,
-  commitAllowlistedFiles,
-  listGithubBlogSlugs,
-} from "./commit-post";
-import { CLUSTER_FILE_PATH } from "./constants";
+import { patchFrontmatter } from "./patch-frontmatter";
+import { revalidateBlog, type Revalidator } from "./revalidate";
 import { selectNextTopic } from "./select-topic";
-import type { GithubRepoFile, PublishMode } from "./types";
+import type { PublishMode } from "./types";
 import { validatePost } from "./validate-post";
 
 export interface PublishMarkdownInput {
@@ -21,6 +18,10 @@ export interface PublishMarkdownInput {
   mode: PublishMode;
   followUps?: string[];
   topicId?: string;
+  /** Name of the publish key that authorized this write. Never the secret. */
+  publishedBy?: string;
+  /** Overrides next/cache revalidatePath (tests). */
+  revalidate?: Revalidator;
 }
 
 export interface PublishMarkdownResult {
@@ -43,9 +44,7 @@ export async function publishValidatedMarkdown(
   | { ok: true; result: PublishMarkdownResult }
   | { ok: false; status: number; errors: string[] }
 > {
-  const githubSlugs = await listGithubBlogSlugs();
-  const diskSlugs = loadPostSummaries().map((post) => post.slug);
-  const existingSlugs = new Set([...githubSlugs, ...diskSlugs]);
+  const existingSlugs = new Set(listPostSlugs());
 
   const validated = validatePost(input.markdown, {
     mode: input.mode,
@@ -54,9 +53,9 @@ export async function publishValidatedMarkdown(
   });
   if (!validated.ok) return { ok: false, status: 422, errors: validated.errors };
 
-  const files: GithubRepoFile[] = [
-    { path: blogMarkdownPath(validated.slug), content: validated.markdown },
-  ];
+  const markdown = input.publishedBy
+    ? patchFrontmatter(validated.markdown, { publishedBy: input.publishedBy })
+    : validated.markdown;
 
   const cluster = loadClusterFile();
   const topicId =
@@ -71,35 +70,29 @@ export async function publishValidatedMarkdown(
   if (input.followUps?.length) {
     nextCluster = appendFollowUps(nextCluster, input.followUps);
   }
+
+  const written = writePost(validated.slug, markdown);
+  const files = [written.path];
   if (JSON.stringify(nextCluster) !== JSON.stringify(cluster)) {
-    files.push({
-      path: CLUSTER_FILE_PATH,
-      content: serializeClusterFile(nextCluster),
-    });
+    files.push(writeCluster(serializeClusterFile(nextCluster)).path);
   }
+  revalidateBlog(validated.slug, input.revalidate);
 
-  const message =
-    input.mode === "edit"
-      ? `Update blog post: ${validated.title}.`
-      : `Publish blog post: ${validated.title}.`;
-
-  const committed = await commitAllowlistedFiles(files, message);
   return {
     ok: true,
     result: {
       canonicalUrl: `${PRODUCTION_SITE_URL}/blog/${validated.slug}`,
       slug: validated.slug,
       title: validated.title,
-      sha: committed.sha,
-      files: committed.files,
+      sha: written.sha,
+      files,
     },
   };
 }
 
 export async function suggestedTopicPayload() {
   const posts = loadPostSummaries();
-  const githubSlugs = await listGithubBlogSlugs().catch(() => [] as string[]);
-  const topic = selectNextTopic(posts, loadClusterFile().topics, githubSlugs);
+  const topic = selectNextTopic(posts, loadClusterFile().topics);
   return {
     suggested: topic,
     liveCount: posts.length,

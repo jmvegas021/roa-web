@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isAllowlistedPath } from "@/lib/blog-agent/commit-post";
 import {
   decodeImageData,
   detectImageExtension,
-  gitBlogImagePath,
   isSiteImagePath,
   matchingImageFilename,
   publicBlogImagePath,
@@ -12,28 +10,17 @@ import {
 } from "@/lib/blog-agent/image-paths";
 import { patchFrontmatter } from "@/lib/blog-agent/patch-frontmatter";
 
-test("allowlist accepts blog markdown and post images only", () => {
-  assert.equal(isAllowlistedPath("content/blog/living-near-lake-belton.md"), true);
-  assert.equal(
-    isAllowlistedPath("public/images/blog/living-near-lake-belton/hero.webp"),
-    true
-  );
-  assert.equal(isAllowlistedPath("public/images/neighborhoods/salado.webp"), false);
-  assert.equal(isAllowlistedPath("content/editorial/cluster.json"), true);
-});
-
 test("sanitizes image filenames and public paths", () => {
   assert.equal(sanitizeImageFilename("Hero.WEBP"), "hero.webp");
   assert.equal(
     publicBlogImagePath("things-to-do-in-salado-texas", "hero.webp"),
-    "/images/blog/things-to-do-in-salado-texas/hero.webp"
-  );
-  assert.equal(
-    gitBlogImagePath("things-to-do-in-salado-texas", "hero.webp"),
-    "public/images/blog/things-to-do-in-salado-texas/hero.webp"
+    "/blog-media/things-to-do-in-salado-texas/hero.webp"
   );
   assert.throws(() => sanitizeImageFilename("../secret.png"));
   assert.equal(isSiteImagePath("/images/neighborhoods/salado.webp"), true);
+  assert.equal(isSiteImagePath("/blog-media/a-post/hero.webp"), true);
+  assert.equal(isSiteImagePath("/images/blog/a-post/hero.webp"), true);
+  assert.equal(isSiteImagePath("/blog-media/a-post/../hero.webp"), false);
   assert.equal(isSiteImagePath("https://example.com/x.webp"), false);
 });
 

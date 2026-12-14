@@ -42,7 +42,7 @@ async function receive(request: Request): Promise<Response> {
     return jsonResponse({
       ...result,
       note: result.heroUpdated
-        ? "Hero updated. Vercel may take 1–2 minutes."
+        ? "Hero updated. The post page refreshes immediately."
         : `Call set_post_hero with path ${result.path}.`,
     });
   } catch (error) {

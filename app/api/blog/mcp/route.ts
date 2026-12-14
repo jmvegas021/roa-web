@@ -1,9 +1,9 @@
 import { handleMcpRequest, isPublicMcpRequest, jsonRpcId, mcpToolNameFromBody } from "@/lib/blog-agent/mcp-server";
 import { MCP_TOOLS } from "@/lib/blog-agent/mcp-tools";
 import {
+  authenticatePublishRequest,
   corsHeaders,
-  getPublishSecret,
-  isAuthorizedPublishRequest,
+  isPublishConfigured,
   jsonResponse,
 } from "@/lib/blog-agent/publish-auth";
 import { clientKey, isRateLimited } from "@/lib/blog-agent/rate-limit";
@@ -16,8 +16,8 @@ export function OPTIONS() {
 }
 
 export function GET() {
-  if (!getPublishSecret()) {
-    return jsonResponse({ error: "BLOG_PUBLISH_SECRET is not configured." }, 503);
+  if (!isPublishConfigured()) {
+    return jsonResponse({ error: "BLOG_PUBLISH_KEYS (or BLOG_PUBLISH_SECRET) is not configured." }, 503);
   }
   return jsonResponse({
     name: "kevin-blog",
@@ -27,15 +27,15 @@ export function GET() {
 }
 
 export function HEAD() {
-  if (!getPublishSecret()) {
+  if (!isPublishConfigured()) {
     return new Response(null, { status: 503, headers: corsHeaders() });
   }
   return new Response(null, { status: 200, headers: corsHeaders() });
 }
 
 export async function POST(request: Request) {
-  if (!getPublishSecret()) {
-    return jsonResponse({ error: "BLOG_PUBLISH_SECRET is not configured." }, 503);
+  if (!isPublishConfigured()) {
+    return jsonResponse({ error: "BLOG_PUBLISH_KEYS (or BLOG_PUBLISH_SECRET) is not configured." }, 503);
   }
 
   let body: unknown;
@@ -50,8 +50,9 @@ export async function POST(request: Request) {
       ? (body as { method?: unknown }).method
       : undefined;
   const methodName = typeof method === "string" ? method : undefined;
+  const keyName = authenticatePublishRequest(request);
   if (!isPublicMcpRequest(methodName, mcpToolNameFromBody(body))) {
-    if (!isAuthorizedPublishRequest(request)) {
+    if (!keyName) {
       return jsonResponse({
         jsonrpc: "2.0",
         id: jsonRpcId(body),
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
           content: [
             {
               type: "text",
-              text: "Publish and upload need the secret in the connector URL: https://www.kevinshoun.com/api/blog/mcp?key=<BLOG_PUBLISH_SECRET>. Claude.ai/Cowork does not send Authorization headers. Authentication: None. Do not click Connect.",
+              text: "Publish and upload need the secret in the connector URL: https://www.kevinshoun.com/api/blog/mcp?key=<your publish key>. Claude.ai/Cowork does not send Authorization headers. Authentication: None. Do not click Connect.",
             },
           ],
           isError: true,
@@ -72,7 +73,8 @@ export async function POST(request: Request) {
   }
 
   const handled = await handleMcpRequest(
-    (body ?? {}) as Parameters<typeof handleMcpRequest>[0]
+    (body ?? {}) as Parameters<typeof handleMcpRequest>[0],
+    { publishedBy: keyName ?? undefined }
   );
   if (handled.payload === null) {
     return new Response(null, { status: handled.status, headers: corsHeaders() });

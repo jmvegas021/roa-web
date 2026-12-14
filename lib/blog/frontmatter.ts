@@ -20,6 +20,7 @@ export const blogFrontmatterSchema = z.object({
   heroImage: z.string().min(1),
   heroAlt: z.string().min(8),
   keywords: z.array(z.string().min(1)).default([]),
+  publishedBy: z.string().regex(/^[a-z0-9-]{1,32}$/).optional(),
 });
 
 export function parseFrontmatter(

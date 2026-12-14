@@ -1,14 +1,11 @@
-import fs from "node:fs";
-import path from "node:path";
+import { readCluster } from "@/lib/blog-store";
 import { NEIGHBORHOODS } from "@/lib/content/neighborhoods";
 import type { BlogCategory } from "@/lib/blog/types";
-import { CLUSTER_FILE_PATH } from "./constants";
 import type { ClusterFile } from "./types";
 
-const clusterAbsolutePath = path.join(process.cwd(), CLUSTER_FILE_PATH);
-
 export function loadClusterFile(): ClusterFile {
-  const raw = fs.readFileSync(clusterAbsolutePath, "utf8");
+  const raw = readCluster();
+  if (raw === null) return { topics: [] };
   const parsed = JSON.parse(raw) as ClusterFile;
   if (!Array.isArray(parsed.topics)) return { topics: [] };
   return parsed;
