@@ -34,7 +34,7 @@ Without IDX credentials, the site runs on curated **mock listings**. Forms do **
 | `NEXT_PUBLIC_IDX_QUICK_SEARCH_ID` | Optional | Widget ID from IDX Control Panel |
 | `NEXT_PUBLIC_IDX_SHOWCASE_ID` | Optional | Showcase widget ID |
 | `RESEND_API_KEY` | For inbox email | Resend API key — emails Kevin when a form is submitted |
-| `LEAD_NOTIFY_EMAIL` | Optional | Inbox To: address. Defaults to `kevin.shoun@realtyofamerica.com` |
+| `LEAD_NOTIFY_EMAIL` | Optional | Inbox To: address. Defaults to `kevin@theshoungroup.com` |
 | `RESEND_FROM_EMAIL` | Optional | From: override until `kevinshoun.com` is verified on Resend |
 | `LEAD_FROM_EMAIL` | Optional | Alternate From: (`Office of Kevin Shoun <noreply@kevinshoun.com>`) |
 
@@ -97,7 +97,7 @@ Default build is a **Next.js server app** (SSR, Server Actions, Image Optimizati
    - `NEXT_PUBLIC_SITE_URL=https://www.kevinshoun.com`
    - `IDX_API_KEY=…` (optional until live MLS)
    - `RESEND_API_KEY=…` (required for inbox delivery)
-   - `LEAD_NOTIFY_EMAIL=kevin.shoun@realtyofamerica.com` (optional; this is the default)
+   - `LEAD_NOTIFY_EMAIL=kevin@theshoungroup.com` (optional; this is the default)
    - `RESEND_FROM_EMAIL=…` if the domain is not verified yet
    - widget vars as needed
 3. Deploy — Framework Preset: Next.js, Build Command: `npm run build`, Output: default (no static export).
