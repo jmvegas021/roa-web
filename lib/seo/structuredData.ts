@@ -4,38 +4,46 @@ import type { LuxuryListing } from "@/lib/idx/types";
 
 const kevin = TEAM.find((agent) => agent.isPrimary) ?? TEAM[0];
 
+const POSTAL_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: SITE.streetAddress,
+  addressLocality: SITE.addressLocality,
+  addressRegion: SITE.addressRegion,
+  postalCode: SITE.postalCode,
+  addressCountry: SITE.addressCountry,
+};
+
+const AREA_SERVED = [
+  { "@type": "City", name: "Salado", containedInPlace: { "@type": "State", name: "Texas" } },
+  { "@type": "City", name: "Belton", containedInPlace: { "@type": "State", name: "Texas" } },
+  { "@type": "City", name: "Temple", containedInPlace: { "@type": "State", name: "Texas" } },
+  { "@type": "City", name: "Georgetown", containedInPlace: { "@type": "State", name: "Texas" } },
+  { "@type": "AdministrativeArea", name: "Central Texas" },
+];
+
+const SAME_AS = [
+  "https://www.realtyofamerica.com/real-estate-agents/Texas/kevin-shoun",
+  "https://www.facebook.com/KevinShounYourREALTOR",
+  "https://www.linkedin.com/in/kevin-d-shoun-629a8b56/",
+  "https://www.instagram.com/kevin.d.shoun/",
+];
+
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "@id": absoluteUrl("/#organization"),
-    name: `${SITE.brand} — ${SITE.office}`,
+    name: SITE.office,
     legalName: SITE.brand,
     url: absoluteUrl("/"),
     image: absoluteUrl("/images/roa-kevin-shoun-logo.png"),
     logo: absoluteUrl("/images/roa-kevin-shoun-logo.png"),
     telephone: SITE.phone,
     email: SITE.email,
-    description: `${SITE.office} provides residential, land, and relocation representation in Salado, Belton, Temple, Georgetown, and Central Texas.`,
-    areaServed: [
-      { "@type": "City", name: "Salado", containedInPlace: { "@type": "State", name: "Texas" } },
-      { "@type": "City", name: "Belton", containedInPlace: { "@type": "State", name: "Texas" } },
-      { "@type": "City", name: "Temple", containedInPlace: { "@type": "State", name: "Texas" } },
-      { "@type": "City", name: "Georgetown", containedInPlace: { "@type": "State", name: "Texas" } },
-      { "@type": "AdministrativeArea", name: "Central Texas" },
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Salado",
-      addressRegion: "TX",
-      addressCountry: "US",
-    },
-    sameAs: [
-      "https://www.realtyofamerica.com/real-estate-agents/Texas/kevin-shoun",
-      "https://www.facebook.com/KevinShounYourREALTOR",
-      "https://www.linkedin.com/in/kevin-d-shoun-629a8b56/",
-      "https://www.instagram.com/kevin.d.shoun/",
-    ],
+    description: `${SITE.office} at ${SITE.brand} provides residential, land, and relocation representation in Salado, Belton, Temple, Georgetown, and Central Texas.`,
+    areaServed: AREA_SERVED,
+    address: POSTAL_ADDRESS,
+    sameAs: SAME_AS,
     employee: {
       "@id": absoluteUrl("/agents/kevin-shoun#person"),
     },
@@ -55,13 +63,9 @@ export function buildKevinPersonSchema() {
     email: kevin.email,
     description: kevin.bio,
     worksFor: { "@id": absoluteUrl("/#organization") },
-    areaServed: [
-      "Salado, TX",
-      "Belton, TX",
-      "Temple, TX",
-      "Georgetown, TX",
-      "Central Texas",
-    ],
+    areaServed: AREA_SERVED,
+    address: POSTAL_ADDRESS,
+    sameAs: SAME_AS,
     knowsAbout: kevin.specialties,
   };
 }
@@ -71,9 +75,9 @@ export function buildWebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": absoluteUrl("/#website"),
-    name: `${SITE.brand} · ${SITE.office}`,
+    name: SITE.office,
     url: absoluteUrl("/"),
-    description: `${SITE.office} — Salado, Belton, Temple, Georgetown, and Central Texas real estate.`,
+    description: `${SITE.office} at ${SITE.brand} — Salado, Belton, Temple, Georgetown, and Central Texas real estate.`,
     publisher: { "@id": absoluteUrl("/#organization") },
   };
 }

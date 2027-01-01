@@ -17,12 +17,12 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Kevin Shoun | Realty of America — Salado & Central Texas Realtor",
+      "Kevin Shoun | Your Realtor — Salado & Central Texas",
   },
   description: DEFAULT_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Kevin Shoun | Realty of America — Salado & Central Texas",
+    title: "Kevin Shoun | Your Realtor — Salado & Central Texas",
     description: DEFAULT_DESCRIPTION,
     url: "/",
   },

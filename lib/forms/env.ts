@@ -8,7 +8,7 @@ export interface LeadNotifyEnv {
   LEAD_NOTIFY_EMAIL: string;
 }
 
-const DEFAULT_FROM = "Office of Kevin Shoun <noreply@kevinshoun.com>";
+const DEFAULT_FROM = "Kevin Shoun | Your Realtor <noreply@kevinshoun.com>";
 
 export function getLeadNotifyEnv(): LeadNotifyEnv {
   return {

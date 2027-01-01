@@ -40,7 +40,7 @@ export const HERO_MEDIA = {
     "f_mp4,q_auto:eco,vc_auto,w_1280"
   ),
   posterSrc: cloudinaryVideoPoster(HERO_MP4_ID),
-  credit: "Hero video — Office of Kevin Shoun",
+  credit: "Hero video — Kevin Shoun | Your Realtor",
   creditUrl: undefined as string | undefined,
 } as const;
 

@@ -5,7 +5,9 @@ import { SectionHeading } from "@/components/ui/SectionPrimitives";
 import { NEIGHBORHOODS } from "@/lib/content/neighborhoods";
 
 export function NeighborhoodsTeaser() {
-  const featured = NEIGHBORHOODS.slice(0, 3);
+  const featured = NEIGHBORHOODS.filter((place) =>
+    ["salado", "belton", "temple", "georgetown"].includes(place.slug)
+  );
 
   return (
     <section className="bg-stone-900 px-6 py-24 lg:px-10 lg:py-32">
@@ -17,7 +19,7 @@ export function NeighborhoodsTeaser() {
             description="Editorial guides to Salado, Belton, Temple, Georgetown, and the Bell–Williamson corridor — a sense of place, not a checklist."
           />
         </RevealOnScroll>
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
+        <div className="mt-14 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((place, index) => (
             <RevealOnScroll key={place.slug} delayMs={index * 80}>
               <Link

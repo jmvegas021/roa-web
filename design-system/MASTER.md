@@ -1,6 +1,6 @@
 # Realty of America — Design System Master
 
-Office of Kevin Shoun · Central Texas · Luxury editorial
+Kevin Shoun | Your Realtor · Central Texas · Luxury editorial
 
 ## Brand Voice
 

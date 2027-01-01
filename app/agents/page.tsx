@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionPrimitives";
 import { agentsManager } from "@/lib/idx/listings-service";
 
 export const metadata: Metadata = {
-  title: "Kevin Shoun — Salado & Central Texas Realtor",
+  title: "Kevin Shoun | Your Realtor — Salado & Central Texas",
   description:
     "Meet Kevin Shoun, real estate professional with Realty of America. Residential real estate in Belton, Temple, and Central Texas.",
   alternates: { canonical: "/agents" },

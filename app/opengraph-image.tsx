@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
             fontFamily: "system-ui, sans-serif",
           }}
         >
-          Belton · Temple · Central Texas
+          Salado · Belton · Temple · Georgetown
         </div>
       </div>
     ),

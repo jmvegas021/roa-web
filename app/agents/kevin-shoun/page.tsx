@@ -10,12 +10,12 @@ import { agentsManager } from "@/lib/idx/listings-service";
 import { TEAM } from "@/lib/content/team";
 
 export const metadata: Metadata = {
-  title: "Kevin Shoun — Salado & Central Texas Real Estate Professional",
+  title: "Kevin Shoun | Your Realtor — Salado & Central Texas",
   description:
     "Kevin Shoun, real estate professional at Realty of America. Buyers, sellers, military relocation, land, and farm & ranch across Salado, Belton, Temple, and Georgetown.",
   alternates: { canonical: "/agents/kevin-shoun" },
   openGraph: {
-    title: "Kevin Shoun — Salado & Central Texas Realtor",
+    title: "Kevin Shoun | Your Realtor — Salado & Central Texas",
     description:
       "Real estate professional at Realty of America serving Salado, Belton, Temple, Georgetown, and Central Texas.",
     url: "/agents/kevin-shoun",

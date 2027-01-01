@@ -75,4 +75,4 @@ Yes, within limits. Seller concessions — covering the funding fee, prepaid cos
 
 ## Start With the Certificate of Eligibility
 
-The VA loan is most useful to a Central Texas buyer who requests the paperwork before the house hunt, not during it. The Office of Kevin Shoun works with VA-eligible buyers across Salado, Belton, Temple, and the Harker Heights corridor and can walk through what a given entitlement and funding-fee tier actually affords — [request a consult](/contact) to start.
+The VA loan is most useful to a Central Texas buyer who requests the paperwork before the house hunt, not during it. Kevin Shoun | Your Realtor works with VA-eligible buyers across Salado, Belton, Temple, and the Harker Heights corridor and can walk through what a given entitlement and funding-fee tier actually affords — [request a consult](/contact) to start.

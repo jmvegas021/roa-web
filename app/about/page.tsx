@@ -6,7 +6,7 @@ import { SITE } from "@/lib/content/team";
 export const metadata: Metadata = {
   title: "About Kevin Shoun & Realty of America",
   description:
-    "About the Office of Kevin Shoun at Realty of America — Salado, Belton, Temple, Georgetown, and Central Texas residential real estate.",
+    "About Kevin Shoun | Your Realtor at Realty of America — Salado, Belton, Temple, Georgetown, and Central Texas residential real estate.",
   alternates: { canonical: "/about" },
 };
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
             as="h1"
             eyebrow={SITE.brand}
             title="Precision is the advantage."
-            description="The Office of Kevin Shoun represents buyers and sellers across Salado, Belton, Temple, Georgetown, and Central Texas — with clarity, discretion, and white-glove care."
+            description="Kevin Shoun | Your Realtor represents buyers and sellers across Salado, Belton, Temple, Georgetown, and Central Texas — with clarity, discretion, and white-glove care."
           />
           <div className="prose-luxury mt-14 space-y-6 text-base">
             <p>

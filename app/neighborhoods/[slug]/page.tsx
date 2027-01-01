@@ -13,6 +13,7 @@ import {
   NEIGHBORHOODS,
   type Neighborhood,
 } from "@/lib/content/neighborhoods";
+import { buildFaqPageSchema } from "@/lib/seo/blog-schema";
 import { buildNeighborhoodPlaceSchema } from "@/lib/seo/neighborhood-schema";
 
 interface PageProps {
@@ -56,9 +57,15 @@ export default async function NeighborhoodGuidePage({ params }: PageProps) {
   const neighborhood = findNeighborhood(slug);
   if (!guide || !neighborhood) notFound();
 
+  const faqs = guide.faqs ?? [];
+  const schema = [
+    buildNeighborhoodPlaceSchema(guide, neighborhood),
+    ...(faqs.length ? [buildFaqPageSchema(faqs)] : []),
+  ];
+
   return (
     <article className="pt-28 lg:pt-32">
-      <JsonLd data={buildNeighborhoodPlaceSchema(guide, neighborhood)} />
+      <JsonLd data={schema} />
       <GuideHero guide={guide} neighborhood={neighborhood} />
       <GuideContent guide={guide} />
     </article>
@@ -112,6 +119,7 @@ function GuideContent({ guide }: GuideContentProps) {
             <p className="mt-4 text-base leading-8 text-stone-300">{content}</p>
           </section>
         ))}
+        {guide.faqs?.length ? <GuideFaq faqs={guide.faqs} /> : null}
         <div className="flex flex-wrap gap-4 pt-2">
           <ButtonLink href="/contact">Plan a private consultation</ButtonLink>
           <ButtonLink href="/listings" variant="ghost">
@@ -121,6 +129,28 @@ function GuideContent({ guide }: GuideContentProps) {
       </div>
       <GuideImage guide={guide} />
     </div>
+  );
+}
+
+function GuideFaq({ faqs }: { faqs: NonNullable<NeighborhoodGuide["faqs"]> }) {
+  return (
+    <section>
+      <h2 className="font-display text-3xl text-stone-50">
+        Frequently asked questions
+      </h2>
+      <dl className="mt-8 space-y-8">
+        {faqs.map((item) => (
+          <div key={item.question}>
+            <dt className="font-display text-2xl leading-snug text-stone-50">
+              {item.question}
+            </dt>
+            <dd className="mt-3 text-base leading-8 text-stone-300">
+              {item.answer}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 

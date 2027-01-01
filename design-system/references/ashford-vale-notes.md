@@ -1,7 +1,7 @@
 # Ashford & Vale — Presentation Notes
 
 Reference: [austin-estate-elevated.lovable.app](https://austin-estate-elevated.lovable.app/)  
-Purpose: Steal *presentation lessons* for Realty of America · Office of Kevin Shoun — not the fake brand, stats, or visual identity.
+Purpose: Steal *presentation lessons* for Realty of America · Kevin Shoun | Your Realtor — not the fake brand, stats, or visual identity.
 
 ## Steal (adapted)
 

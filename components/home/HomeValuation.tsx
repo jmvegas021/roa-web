@@ -57,7 +57,7 @@ export function HomeValuation() {
               How much is your home worth?
             </h2>
             <p className="mt-5 max-w-md text-base leading-[1.7] text-stone-300">
-              Request a confidential valuation from the Office of Kevin Shoun.
+              Request a confidential valuation from Kevin Shoun | Your Realtor.
               We follow up with market context tailored to your address — not an
               automated estimate.
             </p>
@@ -140,8 +140,8 @@ export function HomeValuation() {
               </div>
 
               <p className="text-xs leading-relaxed text-stone-400">
-                By submitting, you agree to be contacted by the Office of Kevin
-                Shoun regarding your valuation request. We never sell your
+                By submitting, you agree to be contacted by Kevin Shoun | Your
+                Realtor regarding your valuation request. We never sell your
                 information.
               </p>
 

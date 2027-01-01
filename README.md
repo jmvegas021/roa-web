@@ -1,4 +1,4 @@
-# Realty of America — Office of Kevin Shoun
+# Kevin Shoun | Your Realtor — Realty of America
 
 Luxury marketing site for Central Texas real estate, with hybrid **IDX Broker** integration:
 
@@ -36,7 +36,7 @@ Without IDX credentials, the site runs on curated **mock listings**. Forms do **
 | `RESEND_API_KEY` | For inbox email | Resend API key — emails Kevin when a form is submitted |
 | `LEAD_NOTIFY_EMAIL` | Optional | Inbox To: address. Defaults to `kevin@theshoungroup.com` |
 | `RESEND_FROM_EMAIL` | Optional | From: override until `kevinshoun.com` is verified on Resend |
-| `LEAD_FROM_EMAIL` | Optional | Alternate From: (`Office of Kevin Shoun <noreply@kevinshoun.com>`) |
+| `LEAD_FROM_EMAIL` | Optional | Alternate From: (`Kevin Shoun | Your Realtor <noreply@kevinshoun.com>`) |
 
 **Never** prefix `IDX_API_KEY` with `NEXT_PUBLIC_`. All API calls go through `lib/idx/IdxBrokerClient.ts` on the server.
 

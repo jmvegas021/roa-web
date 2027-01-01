@@ -7,7 +7,7 @@ import { SITE } from "@/lib/content/team";
 export const metadata: Metadata = {
   title: "Contact Kevin Shoun — Salado & Central Texas",
   description:
-    "Contact the Office of Kevin Shoun at Realty of America. Call or inquire about Belton, Temple, and Central Texas homes.",
+    "Contact Kevin Shoun | Your Realtor at Realty of America. Call or inquire about Salado, Belton, Temple, Georgetown, and Central Texas homes.",
   alternates: { canonical: "/contact" },
 };
 
