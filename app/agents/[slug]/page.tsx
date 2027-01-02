@@ -3,6 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/SectionPrimitives";
 import { agentsManager } from "@/lib/idx/listings-service";
+import { BioParagraphs } from "@/components/agents/BioParagraphs";
+import { KEVIN_BIO_SHORT } from "@/lib/content/team";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,8 +25,10 @@ export async function generateMetadata({
   }
   const title = `${agent.name} — Salado & Central Texas Realtor`;
   const description =
-    agent.bio?.slice(0, 155).trim() ||
-    `${agent.name}, ${agent.title} with Realty of America.`;
+    agent.slug === "kevin-shoun"
+      ? KEVIN_BIO_SHORT
+      : agent.bio?.slice(0, 155).trim() ||
+        `${agent.name}, ${agent.title} with Realty of America.`;
   return {
     title,
     description,
@@ -62,9 +66,10 @@ export default async function AgentDetailPage({ params }: PageProps) {
           <h1 className="font-display mt-4 text-5xl text-stone-50">
             {agent.name}
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-stone-400">
-            {agent.bio}
-          </p>
+          <BioParagraphs
+            bio={agent.bio}
+            className="mt-6 space-y-5 text-lg leading-relaxed text-stone-400"
+          />
           <div className="mt-10 space-y-2 text-sm">
             {agent.phone ? (
               <p>

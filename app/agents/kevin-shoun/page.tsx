@@ -7,26 +7,25 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/SectionPrimitives";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { agentsManager } from "@/lib/idx/listings-service";
-import { TEAM } from "@/lib/content/team";
+import { TEAM, KEVIN_BIO_SHORT } from "@/lib/content/team";
+import { BioParagraphs } from "@/components/agents/BioParagraphs";
 
 export const metadata: Metadata = {
   title: "Kevin Shoun | Your Realtor — Salado & Central Texas",
-  description:
-    "Kevin Shoun, real estate professional at Realty of America. Buyers, sellers, military relocation, land, and farm & ranch across Salado, Belton, Temple, and Georgetown.",
+  description: KEVIN_BIO_SHORT,
   alternates: { canonical: "/agents/kevin-shoun" },
   openGraph: {
     title: "Kevin Shoun | Your Realtor — Salado & Central Texas",
-    description:
-      "Real estate professional at Realty of America serving Salado, Belton, Temple, Georgetown, and Central Texas.",
+    description: KEVIN_BIO_SHORT,
     url: "/agents/kevin-shoun",
     images: [{ url: "/images/kevin-shoun.webp" }],
   },
 };
 
 export default async function KevinShounPage() {
+  const localKevin = TEAM.find((member) => member.slug === "kevin-shoun");
   const agent =
-    (await agentsManager.getBySlug("kevin-shoun")) ??
-    TEAM.find((member) => member.slug === "kevin-shoun");
+    (await agentsManager.getBySlug("kevin-shoun")) ?? localKevin;
 
   if (!agent) notFound();
 
@@ -57,9 +56,10 @@ export default async function KevinShounPage() {
           <h1 className="font-display mt-4 text-5xl text-stone-50 md:text-6xl">
             {agent.name}
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-stone-400">
-            {agent.bio}
-          </p>
+          <BioParagraphs
+            bio={localKevin?.bio ?? agent.bio}
+            className="mt-6 space-y-5 text-lg leading-relaxed text-stone-400"
+          />
           <KevinLocalExpertise />
           {agent.specialties.length > 0 ? (
             <ul className="mt-8 flex flex-wrap gap-3">

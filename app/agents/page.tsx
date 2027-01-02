@@ -4,11 +4,11 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionPrimitives";
 import { agentsManager } from "@/lib/idx/listings-service";
+import { KEVIN_BIO_SHORT } from "@/lib/content/team";
 
 export const metadata: Metadata = {
   title: "Kevin Shoun | Your Realtor — Salado & Central Texas",
-  description:
-    "Meet Kevin Shoun, real estate professional with Realty of America. Residential real estate in Belton, Temple, and Central Texas.",
+  description: KEVIN_BIO_SHORT,
   alternates: { canonical: "/agents" },
 };
 
@@ -29,7 +29,7 @@ export default async function AgentsPage() {
             as="h1"
             eyebrow="The office"
             title="Kevin Shoun"
-            description="Residential representation across Belton, Temple, and Central Texas."
+            description={KEVIN_BIO_SHORT}
           />
           <div className="mt-16 grid max-w-md gap-12">
             {agents.map((agent) => (

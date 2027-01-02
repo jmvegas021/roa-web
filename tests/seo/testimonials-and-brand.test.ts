@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { TESTIMONIALS } from "@/lib/content/testimonials";
-import { SITE } from "@/lib/content/team";
+import {
+  KEVIN_BIO,
+  KEVIN_BIO_PARAGRAPHS,
+  KEVIN_BIO_SHORT,
+  SITE,
+  TEAM,
+} from "@/lib/content/team";
 import {
   buildKevinPersonSchema,
   buildOrganizationSchema,
@@ -43,6 +49,14 @@ test("marketing brand and contact details stay consistent", () => {
   assert.equal(SITE.address, "560 N Main St Suite 10A, Salado, TX 76571");
 });
 
+test("approved Kevin bio is stored as three paragraphs", () => {
+  assert.equal(KEVIN_BIO_PARAGRAPHS.length, 3);
+  assert.equal(TEAM[0]?.bio, KEVIN_BIO);
+  assert.equal(KEVIN_BIO_SHORT, KEVIN_BIO_PARAGRAPHS[0]);
+  assert.match(KEVIN_BIO, /Fort Hood area/);
+  assert.equal(KEVIN_BIO.includes("Precision is the advantage"), false);
+});
+
 test("RealEstateAgent JSON-LD uses the marketing name and office address", () => {
   const organization = buildOrganizationSchema();
   const person = buildKevinPersonSchema();
@@ -55,6 +69,7 @@ test("RealEstateAgent JSON-LD uses the marketing name and office address", () =>
   assert.equal(organization.address.streetAddress, SITE.streetAddress);
   assert.equal(organization.address.postalCode, "76571");
   assert.equal(person.name, "Kevin Shoun");
+  assert.equal(person.description, KEVIN_BIO);
   assert.equal(website.name, "Kevin Shoun | Your Realtor");
   assert.equal(
     JSON.stringify(organization).includes("Office of Kevin Shoun"),

@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/content/team";
+import { KEVIN_BIO_SHORT } from "@/lib/content/team";
 
 export const PRODUCTION_SITE_URL = "https://www.kevinshoun.com";
 
@@ -20,7 +20,7 @@ export function absoluteUrl(path = "/"): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-export const DEFAULT_DESCRIPTION = `${SITE.office} at ${SITE.brand} — Salado, Belton, Temple, Georgetown, and Central Texas real estate. Precision buyer, seller, land, and military relocation representation.`;
+export const DEFAULT_DESCRIPTION = KEVIN_BIO_SHORT;
 
 export const DEFAULT_KEYWORDS = [
   "Kevin Shoun",

@@ -1,4 +1,4 @@
-import { SITE, TEAM } from "@/lib/content/team";
+import { KEVIN_BIO, KEVIN_BIO_SHORT, SITE, TEAM } from "@/lib/content/team";
 import { absoluteUrl } from "@/lib/site/siteUrl";
 import type { LuxuryListing } from "@/lib/idx/types";
 
@@ -40,7 +40,7 @@ export function buildOrganizationSchema() {
     logo: absoluteUrl("/images/roa-kevin-shoun-logo.png"),
     telephone: SITE.phone,
     email: SITE.email,
-    description: `${SITE.office} at ${SITE.brand} provides residential, land, and relocation representation in Salado, Belton, Temple, Georgetown, and Central Texas.`,
+    description: `${KEVIN_BIO_SHORT} ${SITE.brand}.`,
     areaServed: AREA_SERVED,
     address: POSTAL_ADDRESS,
     sameAs: SAME_AS,
@@ -61,7 +61,7 @@ export function buildKevinPersonSchema() {
     image: absoluteUrl("/images/kevin-shoun.webp"),
     telephone: kevin.phone,
     email: kevin.email,
-    description: kevin.bio,
+    description: KEVIN_BIO,
     worksFor: { "@id": absoluteUrl("/#organization") },
     areaServed: AREA_SERVED,
     address: POSTAL_ADDRESS,
@@ -77,7 +77,7 @@ export function buildWebSiteSchema() {
     "@id": absoluteUrl("/#website"),
     name: SITE.office,
     url: absoluteUrl("/"),
-    description: `${SITE.office} at ${SITE.brand} — Salado, Belton, Temple, Georgetown, and Central Texas real estate.`,
+    description: KEVIN_BIO_SHORT,
     publisher: { "@id": absoluteUrl("/#organization") },
   };
 }

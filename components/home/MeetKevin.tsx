@@ -5,6 +5,7 @@ import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { ButtonLink } from "@/components/ui/SectionPrimitives";
 import { NEIGHBORHOODS } from "@/lib/content/neighborhoods";
 import { TEAM } from "@/lib/content/team";
+import { BioParagraphs } from "@/components/agents/BioParagraphs";
 
 /** Salado limestone estate — parallax backdrop (not the profile portrait). */
 const MEET_KEVIN_BACKGROUND =
@@ -35,9 +36,10 @@ export function MeetKevin() {
             <p className="mt-3 text-sm uppercase tracking-[0.16em] text-stone-400">
               {kevin.title}
             </p>
-            <p className="mt-8 text-base leading-[1.75] text-stone-300 sm:text-lg">
-              {kevin.bio}
-            </p>
+            <BioParagraphs
+              bio={kevin.bio}
+              className="mt-8 space-y-5 text-base leading-[1.75] text-stone-300 sm:text-lg"
+            />
             <div className="mt-10 flex flex-wrap gap-4">
               <ButtonLink href="/agents/kevin-shoun">Full profile</ButtonLink>
               <Link
