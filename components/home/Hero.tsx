@@ -61,7 +61,7 @@ export function Hero() {
           {SITE.office}
         </h1>
         <p className="animate-fade-up-delay-1 mt-3 text-xs uppercase tracking-[0.28em] text-gold">
-          {SITE.brand}
+          Fort Hood
           <span className="mx-3 text-stone-400">·</span>
           Salado · Belton · Temple · Georgetown
         </p>
