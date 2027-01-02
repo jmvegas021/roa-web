@@ -1,6 +1,15 @@
 import type { AgentProfile } from "@/lib/idx/types";
 import { withBasePath } from "@/lib/site/basePath";
 
+export const KEVIN_BIO_PARAGRAPHS = [
+  "Kevin Shoun helps families and professionals buy and sell homes across Salado, Belton, Temple, Georgetown, and the Fort Hood area. He ranked in the top 1% of agents nationally in 2025 and has earned a 5.0 rating across 105 Google reviews.",
+  "After more than 20 years of military service, Kevin knows what a move really asks of a family: tight timelines, a new school, and a big financial decision made from far away. He brings that same planning to every client, with honest pricing advice, clear preparation steps, and steady communication from the first conversation to closing.",
+  "Whether you're relocating to Fort Hood, moving up to acreage in Salado, or selling a home you've loved, Kevin's goal is simple: help you make a confident decision and reach what matters most to your family.",
+] as const;
+
+export const KEVIN_BIO = KEVIN_BIO_PARAGRAPHS.join("\n\n");
+export const KEVIN_BIO_SHORT = KEVIN_BIO_PARAGRAPHS[0];
+
 export const TEAM: AgentProfile[] = [
   {
     id: "kevin-shoun",
@@ -9,7 +18,7 @@ export const TEAM: AgentProfile[] = [
     title: "Real estate professional · Kevin Shoun | Your Realtor",
     email: "kevin@theshoungroup.com",
     phone: "(254) 441-5690",
-    bio: "Precision is the advantage. With Realty of America, Kevin Shoun brings a proven plan to Central Texas — from Salado and Belton to Temple, Georgetown, and the communities beyond. Since 2020, he has built a practice around high-income professionals who expect discretion, decisive counsel, and zero wasted motion. Twenty-plus years of military leadership forged his instinct for high-stakes decisions and unforgiving timelines. Kevin protects your time, sharpens every opportunity, and stewards real estate as a long-term wealth instrument — with the calm, flawless execution that makes the next move feel inevitable.",
+    bio: KEVIN_BIO,
     specialties: [
       "Buyers & sellers",
       "Military relocation",

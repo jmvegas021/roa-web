@@ -1,5 +1,5 @@
 import { MOCK_LISTINGS } from "@/lib/content/mock-listings";
-import { TEAM } from "@/lib/content/team";
+import { KEVIN_BIO, TEAM } from "@/lib/content/team";
 import { createIdxClient } from "./IdxBrokerClient";
 import { mapAgents, mapFeaturedListings } from "./mappers";
 import type { AgentProfile, LuxuryListing } from "./types";
@@ -49,9 +49,11 @@ export class AgentsManager {
 
     try {
       const response = await client.getAgents();
-      const agents = mapAgents(response.data).filter(
-        (agent) => agent.slug === "kevin-shoun" || agent.isPrimary
-      );
+      const agents = mapAgents(response.data)
+        .filter((agent) => agent.slug === "kevin-shoun" || agent.isPrimary)
+        .map((agent) =>
+          agent.slug === "kevin-shoun" ? { ...agent, bio: KEVIN_BIO } : agent
+        );
       if (agents.length === 0) {
         return { agents: TEAM, source: "mock" };
       }
