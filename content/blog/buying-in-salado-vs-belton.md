@@ -2,7 +2,7 @@
 title: Buying in Salado vs Belton
 description: >-
   How Salado and Belton differ for buyers — creek-side estates versus lake
-  living — from the Office of Kevin Shoun in Central Texas.
+  living — from Kevin Shoun | Your Realtor in Central Texas.
 slug: buying-in-salado-vs-belton
 publishedAt: '2026-08-13'
 author: Kevin Shoun
@@ -72,7 +72,7 @@ Start with the life, then look at listings. If you already know you want creek, 
 
 Walk both downtowns at the hour you would actually use them. Drive the route you would take on a Tuesday, not a Saturday. Ask what “close to the water” or “in the village” means on that specific street. Then look at [featured listings](/listings) and the full [MLS search](/search) with that filter in mind.
 
-When you are ready to move with precision, [request a private consult](/contact). The Office of Kevin Shoun represents buyers and sellers across Salado, Belton, Temple, Georgetown, and the Bell–Williamson corridor — with fewer concurrent priorities and more presence at the moments that matter.
+When you are ready to move with precision, [request a private consult](/contact). Kevin Shoun | Your Realtor represents buyers and sellers across Salado, Belton, Temple, Georgetown, and the Bell–Williamson corridor — with fewer concurrent priorities and more presence at the moments that matter.
 
 ## FAQ
 

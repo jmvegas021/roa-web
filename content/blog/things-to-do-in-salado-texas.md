@@ -68,4 +68,4 @@ Salado sits roughly 25 to 30 minutes from Fort Cavazos by car via I-35 and Route
 
 ## Visit, Then Consider Staying
 
-A day in Salado is a fair introduction to the village; deciding whether to live there is a longer conversation. The [Office of Kevin Shoun](/agents/kevin-shoun) works with buyers and sellers across Salado, Belton, and the wider Bell County market and is glad to walk through what's currently available — [reach out to start a consult](/contact).
+A day in Salado is a fair introduction to the village; deciding whether to live there is a longer conversation. [Kevin Shoun | Your Realtor](/agents/kevin-shoun) works with buyers and sellers across Salado, Belton, and the wider Bell County market and is glad to walk through what's currently available — [reach out to start a consult](/contact).

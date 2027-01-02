@@ -8,7 +8,7 @@ import { NEIGHBORHOODS } from "@/lib/content/neighborhoods";
 export const metadata: Metadata = {
   title: "Salado, Belton, Temple & Georgetown Neighborhoods",
   description:
-    "Neighborhood guides for Salado, Belton, Temple, Georgetown, and Central Texas — character-focused market notes from the Office of Kevin Shoun.",
+    "Neighborhood guides for Salado, Belton, Temple, Georgetown, and Central Texas — character-focused market notes from Kevin Shoun | Your Realtor.",
   alternates: { canonical: "/neighborhoods" },
 };
 

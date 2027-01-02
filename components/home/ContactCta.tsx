@@ -9,7 +9,7 @@ export function ContactCta() {
           <SectionHeading
             eyebrow="By appointment"
             title="When you’re ready for the right address."
-            description="Every conversation is confidential. Every introduction is deliberate. Share what you’re seeking — the Office of Kevin Shoun will respond with clarity."
+            description="Every conversation is confidential. Every introduction is deliberate. Share what you’re seeking — Kevin Shoun will respond with clarity."
           />
           <ButtonLink href="/contact" className="shrink-0">
             Request a consultation

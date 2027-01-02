@@ -84,8 +84,8 @@ export function ListingDetail({ listing }: ListingDetailProps) {
         <aside className="min-w-0 max-w-full border border-stone-800 bg-stone-900 p-6 lg:p-8">
           <h2 className="font-display text-2xl text-stone-50">Request details</h2>
           <p className="mt-2 text-sm text-stone-400">
-            Inquire privately about this property. Your message reaches the Office
-            of Kevin Shoun.
+            Inquire privately about this property. Your message reaches Kevin
+            Shoun | Your Realtor.
           </p>
           <div className="mt-6 max-w-full">
             <ContactForm

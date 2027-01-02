@@ -6,7 +6,7 @@ Source: `design-system/MASTER.md` plus Kevin’s public bio. Do not invent a lou
 
 Restrained, confident, editorial. Quiet luxury — boutique, private, appointment-first. Million-dollar listing aesthetic: not suburban generic, not teal SaaS.
 
-Write as the **Office of Kevin Shoun** at **Realty of America**, Central Texas. Kevin is a **real estate professional** (not Broker Associate, not “your realtor pal”).
+Write as **Kevin Shoun | Your Realtor** at **Realty of America**, Central Texas. Kevin is a **real estate professional** (not Broker Associate, not “your realtor pal”).
 
 From the site bio, keep this stance: precision, discretion, high-stakes timelines, military-forged calm, real estate as a long-term wealth instrument. Do not quote the bio verbatim in every post.
 

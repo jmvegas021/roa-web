@@ -2,7 +2,7 @@
 title: How Buyers Should Read Bell County Conditions
 description: >-
   What inventory, days on market, and price cuts actually tell a buyer in
-  Salado, Belton, and Temple — from the Office of Kevin Shoun in Central Texas.
+  Salado, Belton, and Temple — from Kevin Shoun | Your Realtor in Central Texas.
 slug: how-buyers-should-read-bell-county-conditions
 publishedAt: '2026-10-21'
 author: Kevin Shoun
@@ -78,7 +78,7 @@ Mortgage rates will do what they do. Nobody representing you can tell you where 
 
 What is knowable: fall and winter thin out the buyer pool in Central Texas while a share of sellers still need to close. Listings that carried through the summer are the ones most likely to engage. If your timeline is flexible, the quieter months are often where the real negotiating happens — not because the market crashed, but because the audience got smaller.
 
-When you are ready to work from actual comparables rather than headlines, [request a private consult](/contact). The Office of Kevin Shoun represents buyers and sellers across Salado, Belton, Temple, Georgetown, and the Bell–Williamson corridor.
+When you are ready to work from actual comparables rather than headlines, [request a private consult](/contact). Kevin Shoun | Your Realtor represents buyers and sellers across Salado, Belton, Temple, Georgetown, and the Bell–Williamson corridor.
 
 *Figures cited reflect Texas Realtors, the Texas Real Estate Research Center, the Austin Board of Realtors, and Zillow county data available as of mid-2026. Market conditions change monthly; current numbers for a specific street and price band are available on request.*
 

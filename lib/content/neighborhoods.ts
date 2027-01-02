@@ -59,24 +59,3 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     imageUrl: withBasePath("/images/neighborhoods/central-texas.webp"),
   },
 ];
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      "Kevin’s guidance through our Belton purchase was precise and entirely without pressure. We felt represented — not sold to.",
-    name: "A. & R. Morrison",
-    detail: "Belton buyers",
-  },
-  {
-    quote:
-      "From pricing strategy to closing, the office moved with the calm confidence you want when a home of this caliber is on the line.",
-    name: "Elena Vargas",
-    detail: "Temple seller",
-  },
-  {
-    quote:
-      "Relocating to Salado could have been chaotic. Kevin’s team made every step feel intentional.",
-    name: "David Chen",
-    detail: "Salado relocation",
-  },
-];

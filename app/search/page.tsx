@@ -16,7 +16,7 @@ import { SearchRefineForm } from "@/components/search/SearchRefineForm";
 export const metadata: Metadata = {
   title: "MLS Search — Salado, Belton, Temple & Georgetown Homes",
   description:
-    "Search Salado, Belton, Temple, Georgetown, and Central Texas MLS inventory — Office of Kevin Shoun, Realty of America.",
+    "Search Salado, Belton, Temple, Georgetown, and Central Texas MLS inventory — Kevin Shoun | Your Realtor at Realty of America.",
   alternates: { canonical: "/search" },
 };
 

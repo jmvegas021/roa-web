@@ -29,6 +29,25 @@ test("local guides meet minimum copy and metadata requirements", () => {
   }
 });
 
+test("Salado, Belton, Temple, and Georgetown guides include buyer and seller FAQs", () => {
+  for (const slug of ["salado", "belton", "temple", "georgetown"]) {
+    const guide = NEIGHBORHOOD_GUIDES.find((item) => item.slug === slug);
+    assert.ok(guide, `${slug} guide missing`);
+    const faqs = guide.faqs ?? [];
+    assert.ok(faqs.length >= 5 && faqs.length <= 7, `${slug} needs 5 to 7 FAQs`);
+
+    for (const faq of faqs) {
+      assert.ok(faq.question.endsWith("?"), `${slug} question should be a question`);
+      assert.ok(faq.answer.length >= 80, `${slug} answer too short`);
+      const firstSentence = faq.answer.split(/(?<=\.)\s/)[0] ?? "";
+      assert.ok(
+        firstSentence.length >= 40,
+        `${slug} FAQ should open with a direct answer`
+      );
+    }
+  }
+});
+
 function countWords(content: string): number {
   return content.trim().split(/\s+/).length;
 }

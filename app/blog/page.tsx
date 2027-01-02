@@ -10,7 +10,7 @@ import { loadPostSummaries } from "@/lib/blog/load-posts";
 export const metadata: Metadata = {
   title: "Blog — Salado, Belton & Central Texas",
   description:
-    "Guides and market notes from the Office of Kevin Shoun — Salado, Belton, Temple, Georgetown, and Central Texas, written for buyers and relocation.",
+    "Guides and market notes from Kevin Shoun | Your Realtor — Salado, Belton, Temple, Georgetown, and Central Texas, written for buyers and relocation.",
   alternates: {
     canonical: "/blog",
     types: {

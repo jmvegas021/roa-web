@@ -73,4 +73,4 @@ Treating the house hunt as the first step instead of the financing. The COE, len
 
 ## Plan the Move, Then the Showing
 
-A PCS to Fort Hood is a schedule before it is a search. The [Office of Kevin Shoun](/agents/kevin-shoun) works with incoming and relocating military families across Harker Heights, Killeen, Belton, and the wider Bell County corridor, coordinating around report dates rather than around open houses — [start a consult](/contact) once orders are in hand, or browse the current [collection of homes](/listings) to get a sense of what a report-date timeline is working with.
+A PCS to Fort Hood is a schedule before it is a search. [Kevin Shoun | Your Realtor](/agents/kevin-shoun) works with incoming and relocating military families across Harker Heights, Killeen, Belton, and the wider Bell County corridor, coordinating around report dates rather than around open houses — [start a consult](/contact) once orders are in hand, or browse the current [collection of homes](/listings) to get a sense of what a report-date timeline is working with.

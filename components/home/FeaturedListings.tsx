@@ -18,7 +18,7 @@ export function FeaturedListings({ listings, source }: FeaturedListingsProps) {
             <SectionHeading
               eyebrow="Featured"
               title="A private collection, quietly curated."
-              description="Homes represented by the Office of Kevin Shoun — refined residences across Central Texas, presented without the noise."
+              description="Homes represented by Kevin Shoun | Your Realtor — refined residences across Central Texas, presented without the noise."
             />
             <ButtonLink
               href="/listings"

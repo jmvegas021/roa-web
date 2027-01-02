@@ -7,7 +7,7 @@ import { listingsManager } from "@/lib/idx/listings-service";
 export const metadata: Metadata = {
   title: "Featured Listings in Belton, Temple & Central Texas",
   description:
-    "Browse featured homes from the Office of Kevin Shoun — Realty of America. Belton, Temple, and Central Texas residential inventory.",
+    "Browse featured homes from Kevin Shoun | Your Realtor at Realty of America. Salado, Belton, Temple, and Central Texas residential inventory.",
   alternates: { canonical: "/listings" },
 };
 
