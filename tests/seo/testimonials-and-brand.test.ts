@@ -23,8 +23,12 @@ test("homepage testimonials are real named Google reviews", () => {
     assert.equal(item.source, "Google review");
     assert.equal(item.rating, 5);
     assert.ok(item.name.length > 0);
+    assert.ok(item.quote.includes(item.highlight), `${item.name} highlight missing`);
     assert.ok(!PLACEHOLDER_NAMES.includes(item.name));
   }
+
+  const karen = TESTIMONIALS.find((item) => item.name === "Karen Kinyua");
+  assert.equal(karen?.tag, undefined);
 });
 
 test("placeholder testimonial names are gone from the repo content", () => {
